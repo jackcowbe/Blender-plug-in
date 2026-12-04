@@ -38,3 +38,37 @@
 2. 開啟 Blender，前往 `Edit > Preferences > Add-ons > Install...`，選擇 `auto_panel_beater.py` 並啟用。
 3. 在 3D Viewport 選取網格物件，按 `N` 開啟側邊欄，切換到 **板金修復** 分頁。
 4. 點擊 **一鍵板金敲平**，可在左下角彈出的調整面板微調靈敏度、次數與力道。
+
+
+---
+
+## 2. Anime Character Starter（二游建模助手）
+
+檔案：[`anime_char_starter.py`](./anime_char_starter.py)  
+支援版本：Blender 4.0+（已在 Blender 5.1.2 實測）
+
+專為二次元角色建模與作業拓樸規範打造的工具台，用電腦圖學演算法取代繁瑣的重複手工操作，生成 **100% 全四邊形（0 三角形）** 的乾淨布線。
+
+### 參考設計稿（三視圖 A-Pose）
+
+![角色設計稿](images/character_design_formal.jpg)
+
+### 主要功能
+
+1. **起手造型（手繪放樣 / 基礎幾何）**
+   - **三視圖手繪放樣建頭**：正面畫半邊臉＋側面一筆框出頭型（不含脖子），自動以離散曲率自適應採樣、分前後半處理＋局部鼻尖 $\cos^6\phi$ 衰減（無鴨嘴橫條）、傾斜下顎線收進脖子接孔，並以 `4×4` Quad Grid Cap 封頂。
+   - **生成頭部起手球**：全四邊形（Quad Sphere）剖半並自動開啟 `Mirror`（含 `Clipping`）與衰減編輯。
+   - **生成二游髮片曲線**：內建兩端漸細的月牙弧形斷面曲線，支援 `Alt + S` 調整局部寬窄。
+2. **一體成形基礎髮殼與貼頭平滑**
+   - **一鍵生成基礎髮殼**：依目標頭部 BVH 表面自動貼合生成 48 欄全四邊形安全帽＋齊肩後髮，僅在前額瀏海下緣拉開垂直窄縫，頭頂使用 `Grid Fill` 全四邊形封頂（0 三角形）。
+   - **上方貼頭平滑（安全帽化）**：依連續可微高度權重 $w(z)$ 對曲線或網格上方做梯度步長貼合與 Laplacian 平滑，保留下方髮尾飄逸造型。
+3. **三渲二預覽與觀察清理**
+   - **套用三渲二預覽材質**（`Diffuse -> Shader to RGB -> ColorRamp`）與 **開關黑線描邊**（反轉法線 `Solidify`）。
+   - **三視圖自動對齊 + 拓樸鬆弛**：依 `Ref_Front` / `Ref_Side` 水平掃描線與單調凸包絡對齊頭型，並以切平面 Laplacian 平滑維持均勻四邊形。
+   - **三角轉四邊形 (`Alt+J`)**、**一鍵隱藏/顯示骨架**、**開關線框顯示**。
+
+### 安裝與使用方式
+
+1. 下載 [`anime_char_starter.py`](./anime_char_starter.py)。
+2. 開啟 Blender，前往 `Edit > Preferences > Add-ons > Install from Disk...`，選擇 `anime_char_starter.py` 並打勾啟用。
+3. 在 3D Viewport 按 `N` 開啟側邊欄，切換到 **二游建模** 分頁即可使用。
